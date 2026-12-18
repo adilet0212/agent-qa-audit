@@ -1,0 +1,43 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "multi_stop_01",
+  "http_status": 201,
+  "status": "auto_accepted",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Grand River Textiles",
+      null
+    ],
+    "referenceNumber": "GRT-CFC-1215",
+    "equipmentType": "dry_van",
+    "rateAmount": 2350,
+    "rateCurrency": "USD",
+    "totalWeightLbs": 16700,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Kitchener",
+        "region": "ON",
+        "windowStart": "2026-12-15T07:00",
+        "windowEnd": null
+      },
+      {
+        "type": "pickup",
+        "city": "Cambridge",
+        "region": "ON",
+        "windowStart": "2026-12-15T11:00",
+        "windowEnd": null
+      },
+      {
+        "type": "delivery",
+        "city": "Chicago",
+        "region": "IL",
+        "windowStart": "2026-12-16T13:00",
+        "windowEnd": "2026-12-16T17:00"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "Two pickups, one delivery: 9,500 + 7,200 = 16,700 lbs."
+}

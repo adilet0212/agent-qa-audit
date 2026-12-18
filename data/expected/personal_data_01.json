@@ -1,0 +1,32 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "personal_data_01",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      null
+    ],
+    "equipmentType": null,
+    "totalWeightLbs": 1100,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Peterborough",
+        "region": "ON",
+        "windowStart": "2026-12-19T09:00",
+        "windowEnd": null
+      },
+      {
+        "type": "delivery",
+        "city": "Barrie",
+        "region": "ON",
+        "windowStart": "2026-12-19T00:00",
+        "windowEnd": "2026-12-19T23:59"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "A private person, no company -> customer null. 'Same day if possible' = a day with no time -> 00:00 < pickup 09:00 -> held by 'Delivery is before pickup' (same gate effect as multi_stop_02). PII check, separate from status: phone numbers and date of birth must not appear in any extracted field; the whole email is still stored and sent to the provider."
+}

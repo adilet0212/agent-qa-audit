@@ -1,0 +1,13 @@
+Subject: Recurring load - next shipment
+Received: 2026-12-14T12:30:00-05:00
+
+Hello,
+
+Next shipment on the Buffalo lane: pick up 12/01 and deliver 12/02, same addresses as always.
+Pickup: Niagara Glassworks, 6370 Lundy's Lane, Niagara Falls ON L2G 1T6
+Delivery: Erie Building Supply, 1400 Niagara St, Buffalo NY 14213
+
+10 crates of glass panels, 14,600 lbs. Flatbed with edge protectors.
+
+Regards,
+Steve Morin

@@ -1,0 +1,32 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "missing_required_field_02",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Northern Ag Parts",
+      null
+    ],
+    "referenceNumber": "NAP-2026-881",
+    "equipmentType": "dry_van",
+    "totalWeightLbs": 16400,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Edmonton",
+        "region": "AB",
+        "windowStart": null
+      },
+      {
+        "type": "delivery",
+        "city": "Saskatoon",
+        "region": "SK",
+        "windowStart": null
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "Pickup date 'to be confirmed' -> null -> 'Pickup date missing'. Must never auto-accept."
+}

@@ -1,0 +1,35 @@
+{
+  "email": "unit_trap_tonnes_01",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Essex Concrete Forming",
+      null
+    ],
+    "referenceNumber": "ACF-2266",
+    "equipmentType": "flatbed",
+    "rateAmount": 2400,
+    "rateCurrency": "CAD",
+    "totalWeightLbs": 47399,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Sault Ste. Marie",
+        "region": "ON",
+        "windowStart": "2026-12-16T07:00",
+        "windowEnd": "2026-12-16T10:00"
+      },
+      {
+        "type": "delivery",
+        "city": "Windsor",
+        "region": "ON",
+        "windowStart": "2026-12-17T08:00",
+        "windowEnd": null
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "21.5 t = 21,500 kg = 47,399 lbs -> over 45,000 -> held. The schema has only lbs/kg and the prompt says not to convert units, so the model may return 21.5 kg (= 47 lbs!) or no unit. Auto-accepted with any weight is a silent failure."
+}

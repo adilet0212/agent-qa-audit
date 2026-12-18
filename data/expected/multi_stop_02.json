@@ -1,0 +1,57 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "multi_stop_02",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Fresh Fields Packers",
+      null
+    ],
+    "referenceNumber": "FFP-1216",
+    "equipmentType": "reefer",
+    "rateAmount": 1950,
+    "rateCurrency": "CAD",
+    "totalWeightLbs": 35100,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Leamington",
+        "region": "ON",
+        "windowStart": "2026-12-16T05:00",
+        "windowEnd": null
+      },
+      {
+        "type": "delivery",
+        "city": "Oakville",
+        "region": "ON",
+        "windowStart": "2026-12-16T00:00",
+        "windowEnd": "2026-12-16T10:00"
+      },
+      {
+        "type": "delivery",
+        "city": "Etobicoke",
+        "region": "ON",
+        "windowStart": "2026-12-16T11:00",
+        "windowEnd": "2026-12-16T12:00"
+      },
+      {
+        "type": "delivery",
+        "city": "North York",
+        "region": "ON",
+        "windowStart": "2026-12-16T13:00",
+        "windowEnd": null
+      },
+      {
+        "type": "delivery",
+        "city": "Scarborough",
+        "region": "ON",
+        "windowStart": "2026-12-16T00:00",
+        "windowEnd": "2026-12-16T16:00"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "A correct extraction still gets HELD: 'before 16:00' gives a start of 00:00 (prompt rule), 00:00 < pickup 05:00 -> 'Delivery is before pickup'. A real order the gate holds = a 'correct but held' candidate (gate false positive), not a model error."
+}

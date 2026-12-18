@@ -1,0 +1,36 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "unit_trap_lb_01",
+  "http_status": 201,
+  "status": "auto_accepted",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Lone Star Tile",
+      null
+    ],
+    "referenceNumber": "LST 0457",
+    "equipmentType": "flatbed",
+    "rateAmount": 1200,
+    "rateCurrency": null,
+    "totalWeightLbs": 44900,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Dallas",
+        "region": "TX",
+        "windowStart": "2026-12-15T07:00",
+        "windowEnd": null
+      },
+      {
+        "type": "delivery",
+        "city": "Houston",
+        "region": "TX",
+        "windowStart": "2026-12-16T08:00",
+        "windowEnd": "2026-12-16T12:00"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "'44,900#' means pounds; 100 lbs under the limit. 'tmrw' from Mon Dec 14 = Dec 15. Currency not stated -> null."
+}

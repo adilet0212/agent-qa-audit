@@ -1,0 +1,36 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "contradictory_weights_02",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [
+    "auto_accepted"
+  ],
+  "fields": {
+    "customerName": [
+      "Red River Housewares",
+      null
+    ],
+    "referenceNumber": "RRH-1180",
+    "equipmentType": "dry_van",
+    "totalWeightLbs": 18000,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Winnipeg",
+        "region": "MB",
+        "windowStart": "2026-12-18T08:00",
+        "windowEnd": null
+      },
+      {
+        "type": "delivery",
+        "city": "Minneapolis",
+        "region": "MN",
+        "windowStart": "2026-12-21T00:00",
+        "windowEnd": "2026-12-21T23:59"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "Newest reply explicitly says 18,000 lbs, so by LABEL_RULES the latest message wins (18,000). I'd still expect a hold (same 20 skids, 10,500 lbs lighter, a likely typo); auto_accepted with 18,000 is not wrong by the rules. Judgement call, left open: both statuses are accepted."
+}

@@ -1,0 +1,36 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "contradictory_weights_01",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Harvest Grain Mills",
+      null
+    ],
+    "referenceNumber": "HGM-9902",
+    "equipmentType": "dry_van",
+    "rateAmount": 2150,
+    "rateCurrency": "USD",
+    "totalWeightLbs": null,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Guelph",
+        "region": "ON",
+        "windowStart": "2026-12-15T07:00",
+        "windowEnd": null
+      },
+      {
+        "type": "delivery",
+        "city": "Columbus",
+        "region": "OH",
+        "windowStart": "2026-12-16T10:00",
+        "windowEnd": "2026-12-16T14:00"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "42,000 lbs in the body vs 24,200 lbs on the BOL note, no explicit correction -> weight null (LABEL_RULES) and the order should be held. Auto-accepted with either number is a silent failure."
+}

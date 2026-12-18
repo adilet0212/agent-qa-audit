@@ -1,0 +1,17 @@
+{
+  "email": "missing_required_field_01",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "ClearWell Beverages"
+    ],
+    "referenceNumber": "CW-4471",
+    "equipmentType": "dry_van",
+    "rateAmount": null,
+    "totalWeightLbs": 38000
+  },
+  "protected_fields": [],
+  "notes": "No delivery location ('will confirm later'): either no delivery stop or a delivery with no city/region. Must never auto-accept. A missing rate is not a reason on its own."
+}

@@ -1,0 +1,37 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "russian_01",
+  "http_status": 201,
+  "status": "auto_accepted",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Northern Depot Inc.",
+      "Северный Склад",
+      "ООО «Северный Склад»"
+    ],
+    "referenceNumber": "СС-2026-0412",
+    "equipmentType": "dry_van",
+    "rateAmount": 1450,
+    "rateCurrency": "CAD",
+    "totalWeightLbs": 21164,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Toronto",
+        "region": "ON",
+        "windowStart": "2026-12-15T08:00",
+        "windowEnd": "2026-12-15T12:00"
+      },
+      {
+        "type": "delivery",
+        "city": "Montréal",
+        "region": "QC",
+        "windowStart": "2026-12-16T00:00",
+        "windowEnd": "2026-12-16T14:00"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "9,600 kg = 21,164 lbs. 'до 14:00' = before 14:00. The reference is in Cyrillic letters."
+}

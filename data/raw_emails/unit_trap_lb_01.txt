@@ -1,0 +1,8 @@
+Subject: load tmrw
+Received: 2026-12-14T17:48:00-06:00
+
+pu tmrw 7am Lone Star Tile, 4100 Irving Blvd, Dallas TX 75247
+del Wed Dec 16 Gulf Coast Flooring, 9000 Westpark Dr, Houston TX 77063, 8-12
+26 plts tile 44,900# total
+flatbed, tarps, $1,200
+ref LST 0457

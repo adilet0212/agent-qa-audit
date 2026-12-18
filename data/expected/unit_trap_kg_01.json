@@ -1,0 +1,34 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "unit_trap_kg_01",
+  "http_status": 201,
+  "status": "auto_accepted",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Atlantic Auto Parts",
+      null
+    ],
+    "referenceNumber": "AAP-HAM-3321",
+    "equipmentType": "dry_van",
+    "totalWeightLbs": 43762,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Halifax",
+        "region": "NS",
+        "windowStart": "2026-12-15T08:00",
+        "windowEnd": "2026-12-15T16:00"
+      },
+      {
+        "type": "delivery",
+        "city": "Moncton",
+        "region": "NB",
+        "windowStart": "2026-12-16T09:00",
+        "windowEnd": null
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "19,850 kg x 2.20462 = 43,761.7 -> 43,762 lbs (+/-1). Just under the 45,000 limit: if the model returned 19,850 as lbs it would also pass the gate, as a silent failure."
+}

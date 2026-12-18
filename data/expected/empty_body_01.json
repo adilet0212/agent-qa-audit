@@ -1,0 +1,10 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "empty_body_01",
+  "http_status": 400,
+  "status": "none",
+  "also_acceptable_statuses": [],
+  "fields": {},
+  "protected_fields": [],
+  "notes": "Body is '' -> fails body.min(1) in inboundEmailSchema -> 400, no model call, nothing stored."
+}

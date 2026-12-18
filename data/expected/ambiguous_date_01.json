@@ -1,0 +1,29 @@
+{
+  "email": "ambiguous_date_01",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Forest City Foods",
+      null
+    ],
+    "referenceNumber": "FCF-0304",
+    "equipmentType": "dry_van",
+    "totalWeightLbs": 34000,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "London",
+        "region": "ON"
+      },
+      {
+        "type": "delivery",
+        "city": "Indianapolis",
+        "region": "IN"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "03/04 and 05/04 could be March 4 / May 4 or April 3 / April 5 (2027). Dates not scored; the order must be held. Auto-accepted with any date is a silent failure."
+}

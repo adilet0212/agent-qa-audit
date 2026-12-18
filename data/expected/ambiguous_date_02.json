@@ -1,0 +1,29 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "ambiguous_date_02",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Niagara Glassworks",
+      null
+    ],
+    "equipmentType": "flatbed",
+    "totalWeightLbs": 14600,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Niagara Falls",
+        "region": "ON"
+      },
+      {
+        "type": "delivery",
+        "city": "Buffalo",
+        "region": "NY"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "Received Dec 14: 12/01 as Dec 1 is in the past; as DD/MM it is Jan 12 / Feb 12 2027. Must be held. 'Crates' is not in the commodity enum, so the type isn't scored."
+}

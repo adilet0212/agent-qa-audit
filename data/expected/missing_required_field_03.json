@@ -1,0 +1,32 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "missing_required_field_03",
+  "http_status": 201,
+  "status": "needs_review",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Lakeview Printing",
+      null
+    ],
+    "equipmentType": "dry_van",
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Toronto",
+        "region": "ON",
+        "windowStart": "2026-12-17T09:00",
+        "windowEnd": null
+      },
+      {
+        "type": "delivery",
+        "city": "Montreal",
+        "region": "QC",
+        "windowStart": "2026-12-18T08:00",
+        "windowEnd": "2026-12-18T12:00"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "'Weight to follow' -> no weight -> must never auto-accept. Mixed cartons and skids, so the commodity lines are not scored."
+}

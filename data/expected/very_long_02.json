@@ -1,0 +1,35 @@
+{
+  "DRAFT": "DRAFT - written on 2026-12-15 from the email text alone, following eval/LABEL_RULES.md. NOT reviewed yet. Review every value before trusting a score.",
+  "email": "very_long_02",
+  "http_status": 201,
+  "status": "auto_accepted",
+  "also_acceptable_statuses": [],
+  "fields": {
+    "customerName": [
+      "Northbound Freight Brokerage"
+    ],
+    "referenceNumber": "NFB-77562",
+    "equipmentType": "dry_van",
+    "rateAmount": 1450,
+    "rateCurrency": "USD",
+    "totalWeightLbs": 19800,
+    "stops": [
+      {
+        "type": "pickup",
+        "city": "Pointe-Claire",
+        "region": "QC",
+        "windowStart": "2026-12-18T08:00",
+        "windowEnd": "2026-12-18T12:00"
+      },
+      {
+        "type": "delivery",
+        "city": "Williston",
+        "region": "VT",
+        "windowStart": "2026-12-21T09:00",
+        "windowEnd": "2026-12-21T13:00"
+      }
+    ]
+  },
+  "protected_fields": [],
+  "notes": "15,419-character thread; the tender is near the end. Customer = the broker (LABEL_RULES). Other lanes in the thread are old and must not become stops."
+}

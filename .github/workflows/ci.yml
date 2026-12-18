@@ -1,0 +1,85 @@
+# Two jobs: lint the Python, then run the fake-model tests against a real, running service.
+# Never the live tests: CI has no model key and must not spend model calls.
+# This repo is local-only for now; the workflow runs once it is pushed to GitHub.
+name: CI
+on:
+  push: # every branch
+  workflow_dispatch: # a "Run workflow" button in the Actions tab
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Installs uv; uv then installs the Python version pinned in .python-version (3.12).
+      - uses: astral-sh/setup-uv@v6
+      # --locked: fail if uv.lock does not match pyproject.toml, instead of silently updating it.
+      - run: uv sync --locked
+      - run: uv run ruff check . # lint rules from [tool.ruff] in pyproject.toml
+      - run: uv run ruff format --check . # formatting; --check fails instead of rewriting
+
+  fake-model-tests:
+    runs-on: ubuntu-latest
+    # The service needs Postgres. A service container starts before the steps and is
+    # reachable on localhost:5432. POSTGRES_DB creates the database the service will use.
+    services:
+      postgres:
+        image: postgres:16 # same major version as the service's own CI
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: intake_audit
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 15
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/intake_audit
+    steps:
+      - uses: actions/checkout@v4 # this repo (the tests and tools/fake_model_server.mjs)
+
+      # The service under test, checked out next to this repo, as on the laptop.
+      - uses: actions/checkout@v4
+        with:
+          repository: adilet0212/freight-order-intake
+          path: freight-order-intake
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # what the service's CI uses
+      - run: npm install -g npm@11 # the service's install crashes on npm 10
+      - run: npm ci
+        working-directory: freight-order-intake
+      - run: npm run db:migrate # creates the tables in DATABASE_URL
+        working-directory: freight-order-intake
+      - run: npm run build # fake_model_server.mjs imports the built dist/
+        working-directory: freight-order-intake
+
+      # Start the API with the fake model (no key, no network, no cost). Emails tagged
+      # [fake-model: outage] make the fake fail like a provider 503. The trailing `&`
+      # runs it in the background for the rest of this job; the runner is thrown away after.
+      - name: Start the API with a fake model
+        run: |
+          SERVICE_DIR=freight-order-intake FAKE_MODE=order PORT=3000 \
+            node tools/fake_model_server.mjs > server.log 2>&1 &
+          # Wait up to 30 s for it to answer.
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:3000/orders > /dev/null && exit 0
+            sleep 1
+          done
+          echo "API did not start"; cat server.log; exit 1
+
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      # AUDIT_MODE=fake skips tests marked `live`; -m "not live" says the same thing twice,
+      # on purpose: if one of them is ever changed, CI still never calls a real model.
+      - run: uv run pytest -m "not live"
+        env:
+          AUDIT_MODE: fake
+          AUDIT_BASE_URL: http://localhost:3000
+
+      - name: Show the API log
+        if: failure()
+        run: cat server.log
